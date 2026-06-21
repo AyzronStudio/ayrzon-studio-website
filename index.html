@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayzron Studio — Stories Beyond Reality</title>
+<meta name="description" content="Ayzron Studio — Independent multi-department creative studio. Animation, Manga, Novels, Games, Music and Web Tools.">
+<meta name="keywords" content="Ayzron Studio, animation studio, game development, manga, indie studio, storytelling">
+<meta name="author" content="Ayzron Studio">
+<meta property="og:title" content="Ayzron Studio — Stories Beyond Reality">
+<meta property="og:description" content="Multi-department creative studio. Animation. Games. Manga. Novels. Music. Tools.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@AyzronStudio">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --black2: #0d0d0d;
+  --black3: #111111;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(255,255,255,0.14);
+  --blue: #4a9eff;
+  --blue-dim: rgba(74,158,255,0.06);
+  --white: #f0f0f0;
+  --white-dim: #888;
+  --white-dimmer: #444;
+  --silver: #c8cdd8;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--black);color:var(--white-dim);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.6;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--white-dimmer);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:28px 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,8,0.96);backdrop-filter:blur(20px);border-bottom[...]
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:8px;color:var(--white);text-decoration:none;text-transform:uppercase;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim);text-decoration:none;transition:color 0.3s;font-weight:400;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white);text-decoration:none;border:1px solid var(--border);padding:10px 24px;transition:all 0.3s;}
+.nav-cta:hover{border-color:var(--white);background:rgba(255,255,255,0.04);}
+@media(max-width:900px){.nav-links{display:none;}nav{padding:20px 24px;}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 60px 80px;position:relative;overflow:hidden;border-bottom:1px solid var(--border);} 
+.hero-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:clamp(120px,18vw,280px);font-weight:300;color:rgba(255,255,255,0.02);le[...]
+.hero-top{position:absolute;top:120px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:flex-start;}
+.hero-top-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--white-dimmer);}
+.hero-top-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);border:1px solid rgba(74,158,255,0.2);padding:6px 16px;}
+.hero-content{position:relative;z-index:2;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(64px,10vw,140px);font-weight:300;line-height:0.9;letter-spacing:4px;color:var(--white);margin-bottom:32px;}
+.hero-title em{font-style:italic;color:var(--silver);}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:48px;}
+.hero-tagline{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--white-dimmer);}
+.hero-scroll{display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--white-dimmer);}
+.hero-scroll-line{width:60px;height:1px;background:var(--white-dimmer);}
+@media(max-width:640px){.hero{padding:0 24px 60px;}.hero-top{left:24px;right:24px;top:100px;}.hero-title{font-size:56px;}.hero-bottom{flex-direction:column;gap:24px;align-items:flex-start;}}
+
+/* NUMBERS BAR */
+.numbers-bar{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border);}
+.number-item{padding:48px 60px;border-right:1px solid var(--border);transition:background 0.3s;}
+.number-item:last-child{border-right:none;}
+.number-item:hover{background:rgba(255,255,255,0.02);}
+.number-big{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;color:var(--white);line-height:1;margin-bottom:8px;}
+.number-big span{color:var(--blue);font-size:32px;}
+.number-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white-dimmer);}
+@media(max-width:768px){.numbers-bar{grid-template-columns:repeat(2,1fr);}.number-item{padding:32px 24px;}}
+
+/* SECTION SHARED */
+.section{padding:100px 60px;border-bottom:1px solid var(--border);}
+@media(max-width:640px){.section{padding:60px 24px;}}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;padding-bottom:32px;border-bottom:1px solid var(--border);}
+.section-num{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--white-dimmer);letter-spacing:2px;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,64px);font-weight:300;color:var(--white);line-height:1;letter-spacing:2px;}
+.section-link{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px;transition:all 0.3s;}
+.section-link:hover{color:var(--white);border-color:var(--white);}
+@media(max-width:640px){.section-header{flex-direction:column;gap:20px;align-items:flex-start;}}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:48px;}}
+.about-text p{font-size:17px;line-height:1.9;color:var(--white-dim);margin-bottom:24px;}
+.about-text p:last-child{margin-bottom:0;}
+.about-right{display:flex;flex-direction:column;gap:2px;}
+.about-item{padding:24px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;transition:padding 0.3s;}
+.about-item:hover{padding-left:8px;}
+.about-item-left{display:flex;gap:24px;align-items:center;}
+.about-item-num{font-size:11px;letter-spacing:2px;color:var(--white-dimmer);}
+.about-item-name{font-size:15px;color:var(--white);}
+.about-item-tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white-dimmer);}
+
+/* DEPARTMENTS */
+.dept-list{display:flex;flex-direction:column;gap:0;}
+.dept-row{display:grid;grid-template-columns:80px 1fr 2fr 80px;gap:40px;align-items:center;padding:32px 0;border-bottom:1px solid var(--border);transition:all 0.3s;cursor:default;}
+.dept-row:hover{background:rgba(255,255,255,0.02);padding-left:16px;padding-right:16px;}
+.dept-row-num{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--white-dimmer);}
+.dept-row-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:var(--white);}
+.dept-row-desc{font-size:13px;line-height:1.8;color:var(--white-dim);}
+.dept-row-icon{font-size:20px;text-align:right;}
+@media(max-width:768px){.dept-row{grid-template-columns:40px 1fr;gap:16px;}.dept-row-desc,.dept-row-icon{display:none;}}
+
+/* PROJECTS */
+.projects-filter{display:flex;gap:0;margin-bottom:48px;border:1px solid var(--border);display:inline-flex;}
+.filter-btn{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim);background:none;border:none;padding:12px 24px;cursor:pointer;transition:all 0.3s;border-right:1px solid va[...]
+.filter-btn:last-child{border-right:none;}
+.filter-btn.active{background:var(--white);color:var(--black);}
+.filter-btn:hover:not(.active){background:rgba(255,255,255,0.04);color:var(--white);}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+@media(max-width:768px){.proj-grid{grid-template-columns:1fr;}}
+.proj-item{background:var(--black);padding:48px 40px;transition:background 0.3s;position:relative;overflow:hidden;}
+.proj-item.featured{grid-column:span 2;}
+@media(max-width:768px){.proj-item.featured{grid-column:span 1;}}
+.proj-item:hover{background:var(--black2);}
+.proj-item-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:48px;}
+.proj-status{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);}
+.proj-arrow{font-size:18px;color:var(--white-dimmer);transition:transform 0.3s;}
+.proj-item:hover .proj-arrow{transform:translate(4px,-4px);color:var(--white);}
+.proj-cat{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white-dimmer);margin-bottom:12px;}
+.proj-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--white);margin-bottom:16px;line-height:1.1;}
+.proj-item.featured .proj-name{font-size:40px;}
+.proj-desc{font-size:13px;line-height:1.8;color:var(--white-dim);}
+.proj-item[data-cat].hidden{display:none;}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);}
+@media(max-width:768px){.team-grid{grid-template-columns:repeat(2,1fr);}}
+.team-item{background:var(--black);padding:48px 36px;transition:background 0.3s;}
+.team-item:hover{background:var(--black2);}
+.team-initial{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;color:rgba(255,255,255,0.06);line-height:1;margin-bottom:32px;}
+.team-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--white);margin-bottom:6px;}
+.team-role{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:16px;}
+.team-bio{font-size:13px;line-height:1.8;color:var(--white-dim);}
+
+/* DEVLOG */
+.log-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+@media(max-width:768px){.log-grid{grid-template-columns:1fr;}}
+.log-item{background:var(--black);padding:40px;transition:background 0.3s;}
+.log-item:hover{background:var(--black2);}
+.log-date{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--white-dimmer);margin-bottom:20px;}
+.log-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--white);margin-bottom:14px;line-height:1.2;}
+.log-body{font-size:13px;line-height:1.8;color:var(--white-dim);}
+.log-tag{display:inline-block;margin-top:20px;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--white-dimmer);border:1px solid var(--border);padding:4px 12px;}
+
+/* JOIN */
+.join-list{display:flex;flex-direction:column;}
+.join-row{display:grid;grid-template-columns:1fr 1fr 120px;gap:40px;align-items:center;padding:32px 0;border-bottom:1px solid var(--border);transition:all 0.3s;}
+.join-row:hover{padding-left:12px;background:rgba(255,255,255,0.01);}
+.join-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:var(--white);}
+.join-desc{font-size:13px;line-height:1.7;color:var(--white-dim);}
+.join-btn{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim);text-decoration:none;border:1px solid var(--border);padding:10px 20px;text-align:center;transition:all 0.3s;[...]
+.join-btn:hover{border-color:var(--white);color:var(--white);background:rgba(255,255,255,0.04);}
+@media(max-width:640px){.join-row{grid-template-columns:1fr;gap:16px;}}
+
+/* COMMUNITY */
+.community-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);margin-top:0;}
+@media(max-width:768px){.community-grid{grid-template-columns:repeat(2,1fr);}}
+.community-item{background:var(--black);padding:40px 32px;text-decoration:none;transition:background 0.3s;display:block;}
+.community-item:hover{background:var(--black2);}
+.community-platform{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--white-dimmer);margin-bottom:16px;}
+.community-handle{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--white);margin-bottom:8px;}
+.community-arrow{font-size:18px;color:var(--white-dimmer);transition:transform 0.3s;}
+.community-item:hover .community-arrow{transform:translate(4px,-4px);color:var(--white);}
+
+/* CONTACT CTA */
+.contact-cta{padding:120px 60px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;}
+@media(max-width:768px){.contact-cta{grid-template-columns:1fr;padding:60px 24px;}}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,7vw,88px);font-weight:300;color:var(--white);line-height:0.95;letter-spacing:2px;}
+.cta-title em{font-style:italic;color:var(--silver);}
+.cta-actions{display:flex;flex-direction:column;gap:12px;min-width:200px;}
+.cta-btn{font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:16px 32px;text-align:center;transition:all 0.3s;border:1px solid var(--border);}
+.cta-btn.primary{background:var(--white);color:var(--black);border-color:var(--white);}
+.cta-btn.primary:hover{background:var(--silver);}
+.cta-btn.secondary{color:var(--white-dim);}
+.cta-btn.secondary:hover{border-color:var(--white);color:var(--white);background:rgba(255,255,255,0.03);}
+
+/* FOOTER */
+footer{padding:40px 60px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;}
+@media(max-width:640px){footer{grid-template-columns:1fr;gap:16px;padding:32px 24px;}}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;letter-spacing:6px;color:var(--white);text-transform:uppercase;}
+.footer-copy{font-size:11px;letter-spacing:1px;color:var(--white-dimmer);text-align:center;}
+.footer-tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white-dimmer);text-align:right;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1);} 
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* CURSOR — desktop only */
+@media(min-width:768px){body{cursor:none;}.cursor{display:block;}}
+.cursor{display:none;position:fixed;width:6px;height:6px;background:var(--white);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.2s,width 0.2s,height 0.2s;mix-blend-mode:diff[...]
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Ayzron</a>
+  <ul class="nav-links">
+    <li><a href="#about">Studio</a></li>
+    <li><a href="#departments">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#community">Community</a></li>
+  </ul>
+  <a href="mailto:ayzronstudio@gmail.com" class="nav-cta">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">AYZRON</div>
+  <div class="hero-top">
+    <span class="hero-top-label">Independent Creative Studio — Est. 2025</span>
+    <span class="hero-top-tag">Stories Beyond Reality</span>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">We build<br><em>worlds</em><br>from nothing.</h1>
+    <div class="hero-bottom">
+      <span class="hero-tagline">Animation · Games · Manga · Novels · Music · Tools</span>
+      <div class="hero-scroll"><span>Scroll</span><div class="hero-scroll-line"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div class="numbers-bar reveal">
+  <div class="number-item"><div class="number-big">6<span>+</span></div><div class="number-label">Departments</div></div>
+  <div class="number-item"><div class="number-big">5<span>+</span></div><div class="number-label">Years Experience</div></div>
+  <div class="number-item"><div class="number-big">2</div><div class="number-label">Animation Styles</div></div>
+  <div class="number-item"><div class="number-big">∞</div><div class="number-label">Stories to Tell</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-num">01 — Studio</div>
+      <h2 class="section-title">A studio built<br>on stories</h2>
+    </div>
+    <a href="#contact" class="section-link">Work with us</a>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Ayzron Studio is an independent multi-department creative studio. We build animations, games, manga, novels, music and digital tools — all under one roof.</p>
+      <p>Every project starts with a story. Every story becomes a world. We take original ideas from concept to completion — and we take client work too.</p>
+      <p>Two animation styles. Six active departments. One direction: forward.</p>
+    </div>
+    <div class="about-right">
+      <div class="about-item"><div class="about-item-left"><span class="about-item-num">01</span><span class="about-item-name">Original Projects</span></div><span class="about-item-tag">In house</span[...]
+      <div class="about-item"><div class="about-item-left"><span class="about-item-num">02</span><span class="about-item-name">Client Work</span></div><span class="about-item-tag">Open</span></div>
+      <div class="about-item"><div class="about-item-left"><span class="about-item-num">03</span><span class="about-item-name">Commissions</span></div><span class="about-item-tag">Open</span></div>
+      <div class="about-item"><div class="about-item-left"><span class="about-item-num">04</span><span class="about-item-name">Collaborations</span></div><span class="about-item-tag">Open</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section id="departments" class="section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-num">02 — Departments</div>
+      <h2 class="section-title">What we do</h2>
+    </div>
+  </div>
+  <div class="dept-list reveal">
+    <div class="dept-row"><div class="dept-row-num">01</div><div class="dept-row-name">Animation</div><div class="dept-row-desc">Two styles — Warm World (colorful, expressive, Ghibli-inspired) and D[...]
+    <div class="dept-row"><div class="dept-row-num">02</div><div class="dept-row-name">Game Development</div><div class="dept-row-desc">From atmospheric horror-survival to casual indie games. Mechanic[...]
+    <div class="dept-row"><div class="dept-row-num">03</div><div class="dept-row-name">Manga & Comics</div><div class="dept-row-desc">Original manga adaptations of our story universe. Dark psychology,[...]
+    <div class="dept-row"><div class="dept-row-num">04</div><div class="dept-row-name">Novels & Writing</div><div class="dept-row-desc">Original fiction under the pen name S. Lekha. Dark psychology an[...]
+    <div class="dept-row"><div class="dept-row-num">05</div><div class="dept-row-name">Music & Sound</div><div class="dept-row-desc">Original soundtracks and sound design by Muion. Every project gets [...]
+    <div class="dept-row"><div class="dept-row-num">06</div><div class="dept-row-name">Web & App Tools</div><div class="dept-row-desc">Useful digital tools, extensions and applications. Clean, functio[...]
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-num">03 — Projects</div>
+      <h2 class="section-title">Active work</h2>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="projects-filter">
+      <button class="filter-btn active" onclick="filterProjects('all',this)">All</button>
+      <button class="filter-btn" onclick="filterProjects('animation',this)">Animation</button>
+      <button class="filter-btn" onclick="filterProjects('game',this)">Games</button>
+      <button class="filter-btn" onclick="filterProjects('story',this)">Stories</button>
+      <button class="filter-btn" onclick="filterProjects('music',this)">Music</button>
+    </div>
+  </div>
+  <div class="proj-grid reveal">
+    <div class="proj-item featured" data-cat="animation">
+      <div class="proj-item-top"><span class="proj-status">In Production</span><span class="proj-arrow">↗</span></div>
+      <div class="proj-cat">Animation · Warm World</div>
+      <div class="proj-name">Mr. Zeno's Shop</div>
+      <p class="proj-desc">An old man opens a shop in his twilight years. No dialogue — just bizarre customers, perfect timing and pure visual comedy. A 60-second animated web series.</p>
+    </div>
+    <div class="proj-item" data-cat="game">
+      <div class="proj-item-top"><span class="proj-status">In Development</span><span class="proj-arrow">↗</span></div>
+      <div class="proj-cat">Game · Horror / Survival</div>
+      <div class="proj-name">Mirage: The Lie</div>
+      <p class="proj-desc">A man travels into the desert to find his missing wife. A dark atmospheric survival game where nothing is what it seems.</p>
+    </div>
+    <div class="proj-item" data-cat="game">
+      <div class="proj-item-top"><span class="proj-status">In Development</span><span class="proj-arrow">↗</span></div>
+      <div class="proj-cat">Game · Casual / Indie</div>
+      <div class="proj-name">Hemsart Go</div>
+      <p class="proj-desc">A greedy hamster chasing food through endless challenges. Power-ups, obstacles and charm in every level.</p>
+    </div>
+    <div class="proj-item" data-cat="story">
+      <div class="proj-item-top"><span class="proj-status">Novel · Manga Planned</span><span class="proj-arrow">↗</span></div>
+      <div class="proj-cat">Novel · Dark Psychology · S. Lekha</div>
+      <div class="proj-name">Before Forgiving</div>
+      <p class="proj-desc">A man wrongly driven to kill his own family — then sent to deliver his own death warrant. Non-linear. Dark. Manga and anime adaptation planned.</p>
+    </div>
+    <div class="proj-item" data-cat="story">
+      <div class="proj-item-top"><span class="proj-status">Novel · Manga Planned</span><span class="proj-arrow">↗</span></div>
+      <div class="proj-cat">Fantasy Novel · S. Lekha</div>
+      <div class="proj-name">The Path Chose You</div>
+      <p class="proj-desc">Five nations. A secret cult. A military institution with 9 ranks. A richly built fantasy universe heading for manga adaptation.</p>
+    </div>
+    <div class="proj-item" data-cat="music">
+      <div class="proj-item-top"><span class="proj-status">Coming Soon</span><span class="proj-arrow">↗</span></div>
+      <div class="proj-cat">Music · Original Soundtrack · Muion</div>
+      <div class="proj-name">Ayzron OST Vol. 1</div>
+      <p class="proj-desc">Original soundtracks for the studio's first wave of projects. Preview tracks dropping soon on YouTube.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-num">04 — Team</div>
+      <h2 class="section-title">The people</h2>
+    </div>
+  </div>
+  <div class="team-grid reveal">
+    <div class="team-item">
+      <div class="team-initial">A</div>
+      <div class="team-name">Anish</div>
+      <div class="team-role">Animation & Art Head</div>
+      <p class="team-bio">Leading visual direction across both Warm World and Dark Toon animation styles.</p>
+    </div>
+    <div class="team-item">
+      <div class="team-initial">M</div>
+      <div class="team-name">Muion</div>
+      <div class="team-role">Music & Sound Head</div>
+      <p class="team-bio">Composing original soundtracks and sound design that give every Ayzron project its voice.</p>
+    </div>
+    <div class="team-item">
+      <div class="team-initial">T</div>
+      <div class="team-name">Toushif</div>
+      <div class="team-role">Coding Head & Founder</div>
+      <p class="team-bio">Leading development across games, web tools and apps. 5+ years building things that work.</p>
+    </div>
+    <div class="team-item">
+      <div class="team-initial">S</div>
+      <div class="team-name">S. Lekha</div>
+      <div class="team-role">Author & Manga Artist</div>
+      <p class="team-bio">Writing dark psychology and mystery fiction that becomes the foundation of Ayzron's story universe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEV LOG -->
+<section id="devlog" class="section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-num">05 — Dev Log</div>
+      <h2 class="section-title">Inside the studio</h2>
+    </div>
+    <a href="https://x.com/AyzronStudio" target="_blank" class="section-link">Follow updates</a>
+  </div>
+  <div class="log-grid reveal">
+    <div class="log-item">
+      <div class="log-date">2025 — Entry 001</div>
+      <div class="log-title">Ayzron Studio is live</div>
+      <p class="log-body">The studio officially launched. Platforms live, team assembled, projects in active development. This is day one of something real.</p>
+      <span class="log-tag">Milestone</span>
+    </div>
+    <div class="log-item">
+      <div class="log-date">2025 — Entry 002</div>
+      <div class="log-title">Mr. Zeno's Shop enters production</div>
+      <p class="log-body">First animated web series enters production. Character concepts and scene layout for Episode 1 underway. No dialogue. Pure story through motion.</p>
+      <span class="log-tag">Animation</span>
+    </div>
+    <div class="log-item">
+      <div class="log-date">2025 — Entry 003</div>
+      <div class="log-title">Novel pipeline confirmed</div>
+      <p class="log-body">Before Forgiving and The Path Chose You confirmed for manga adaptation. Story → manga → anime pipeline officially in motion.</p>
+      <span class="log-tag">Story</span>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join" class="section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-num">06 — Careers</div>
+      <h2 class="section-title">Join Ayzron</h2>
+    </div>
+  </div>
+  <div class="join-list reveal">
+    <div class="join-row">
+      <div class="join-name">2D / 3D Animator</div>
+      <div class="join-desc">Warm World or Dark Toon — if you tell stories through motion, we want to work with you.</div>
+      <a href="mailto:ayzronstudio@gmail.com" class="join-btn">Apply</a>
+    </div>
+    <div class="join-row">
+      <div class="join-name">Manga Artist</div>
+      <div class="join-desc">Rich stories ready for adaptation. Looking for expressive, dark panel-work artists.</div>
+      <a href="mailto:ayzronstudio@gmail.com" class="join-btn">Apply</a>
+    </div>
+    <div class="join-row">
+      <div class="join-name">Game Developer</div>
+      <div class="join-desc">Unity or Unreal, mobile or PC — Ayzron has projects waiting for the right developer.</div>
+      <a href="mailto:ayzronstudio@gmail.com" class="join-btn">Apply</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community" class="section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-num">07 — Community</div>
+      <h2 class="section-title">Find us</h2>
+    </div>
+  </div>
+  <div class="community-grid reveal">
+    <a href="https://x.com/AyzronStudio" target="_blank" rel="noopener" class="community-item">
+      <div class="community-platform">X / Twitter</div>
+      <div class="community-handle">@AyzronStudio</div>
+      <div class="community-arrow">↗</div>
+    </a>
+    <a href="https://www.youtube.com/@AyzronStudio" target="_blank" rel="noopener" class="community-item">
+      <div class="community-platform">YouTube</div>
+      <div class="community-handle">@AyzronStudio</div>
+      <div class="community-arrow">↗</div>
+    </a>
+    <a href="https://www.instagram.com/ayzronstudio/" target="_blank" rel="noopener" class="community-item">
+      <div class="community-platform">Instagram</div>
+      <div class="community-handle">@ayzronstudio</div>
+      <div class="community-arrow">↗</div>
+    </a>
+    <a href="https://discord.gg/Tp53YDzF" target="_blank" rel="noopener" class="community-item">
+      <div class="community-platform">Discord</div>
+      <div class="community-handle">Join the server</div>
+      <div class="community-arrow">↗</div>
+    </a>
+    <a href="https://github.com/AyzronStudio" target="_blank" rel="noopener" class="community-item">
+      <div class="community-platform">GitHub</div>
+      <div class="community-handle">AyzronStudio</div>
+      <div class="community-arrow">↗</div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<div class="contact-cta reveal">
+  <h2 class="cta-title">Let's build<br>something <em>real.</em></h2>
+  <div class="cta-actions">
+    <a href="mailto:ayzronstudio@gmail.com" class="cta-btn primary">Send a Message</a>
+    <a href="https://discord.gg/Tp53YDzF" target="_blank" class="cta-btn secondary">Join Discord</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Ayzron Studio</div>
+  <div class="footer-copy">© 2025 Ayzron Studio. All rights reserved.</div>
+  <div class="footer-tag">Stories Beyond Reality</div>
+</footer>
+
+<script>
+// Cursor
+const isDesktop = window.matchMedia('(min-width:768px)').matches;
+if(isDesktop){
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 3 + 'px';
+    cursor.style.top = e.clientY - 3 + 'px';
+  });
+  document.querySelectorAll('a,button,.dept-row,.proj-item,.team-item,.log-item,.join-row,.community-item,.about-item').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform='scale(3)'; cursor.style.opacity='0.5'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform='scale(1)'; cursor.style.opacity='1'; });
+  });
+}
+
+// Project filter
+function filterProjects(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.proj-item').forEach(item => {
+    if(cat === 'all' || item.dataset.cat === cat) {
+      item.classList.remove('hidden');
+    } else {
+      item.classList.add('hidden');
+    }
+  });
+  // Handle featured span
+  const items = document.querySelectorAll('.proj-item:not(.hidden)');
+  document.querySelectorAll('.proj-item').forEach(i => i.classList.remove('featured'));
+  if(items.length > 0) items[0].classList.add('featured');
+}
+
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.06 });
+document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
